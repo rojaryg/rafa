@@ -1,0 +1,8 @@
+{
+  "name": "Remix RuangGrid ",
+  "description": "Aplikasi penanda status 40 ruangan interaktif (Sedang Dipakai, Tidak Dipakai, Sedang Diperbaiki) dengan antarmuka denah mandiri kotak bergaya bioskop.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
