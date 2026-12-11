@@ -188,21 +188,22 @@ a { color: inherit; text-decoration: none; }
   transition: background-color .25s ease, color .25s ease, border-color .25s ease;
 }
 
-.seat.s-free { background: #fff; border-color: var(--z-300); box-shadow: 0 1px 2px rgb(0 0 0 / .05); }
-.seat.s-free:hover { border-color: #facc15; background: #fefce8; }
-.seat.s-free .seat-tag { background: #d1fae5; color: #065f46; border: 1px solid #6ee7b7; }
-.seat.s-busy { background: #f0f9ff; border-color: var(--sky); box-shadow: 2px 2px 0 #0284c7; color: #082f49; }
-.seat.s-busy:hover { border-color: #0284c7; background: #e0f2fe; }
-.seat.s-busy .seat-tag { background: var(--sky); color: #fff; }
+/* Kosong (dilaporkan): hijau, menonjol. Terisi (default): abu-abu netral, karena tidak perlu dilaporkan */
+.seat.s-free { background: #ecfdf5; border-color: var(--green); box-shadow: 2px 2px 0 #059669; }
+.seat.s-free:hover { border-color: #059669; background: #d1fae5; }
+.seat.s-free .seat-tag { background: var(--green); color: #fff; }
+.seat.s-busy { background: var(--z-100); border-color: var(--z-300); box-shadow: 0 1px 2px rgb(0 0 0 / .05); }
+.seat.s-busy:hover { border-color: #facc15; background: #fefce8; }
+.seat.s-busy .seat-tag { background: var(--z-200); color: var(--z-600); border: 1px solid var(--z-300); }
 .seat:focus-visible { outline: 3px solid #eab308; outline-offset: 2px; }
 
 /* Kotak yang diklik (di panel detail): latar terisi, warna teks menyesuaikan */
 .seat.filled.s-free, .seat.filled.s-free:hover { background: #047857; border-color: #065f46; box-shadow: 4px 4px 0 #064e3b; }
-.seat.filled.s-busy, .seat.filled.s-busy:hover { background: #0369a1; border-color: #075985; box-shadow: 4px 4px 0 #0c4a6e; }
+.seat.filled.s-busy, .seat.filled.s-busy:hover { background: #52525b; border-color: #3f3f46; box-shadow: 4px 4px 0 #27272a; }
 .seat.filled .sl-bld, .seat.filled .sl-code, .seat.filled .sl-name { color: #fff; }
 .seat.filled .seat-tag { border: 0; background: #fff; }
 .seat.filled.s-free .seat-tag { color: #047857; }
-.seat.filled.s-busy .seat-tag { color: #0369a1; }
+.seat.filled.s-busy .seat-tag { color: #52525b; }
 
 /* Tooltip */
 .tip {
@@ -272,21 +273,21 @@ a { color: inherit; text-decoration: none; }
 .modal-sub { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 4px; font-size: 14px; font-weight: 400; color: var(--z-700); }
 .modal-body { margin-top: 20px; display: flex; flex-direction: column; gap: 20px; }
 
-.status-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-.status-opt {
-  padding: 12px 6px; border-radius: 12px; border: 2px solid var(--z-200); background: #fff; color: var(--z-600);
-  display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; transition: all .15s;
-}
-.status-opt:hover { border-color: var(--z-400); transform: translateY(-1px); }
-.status-opt:active { transform: scale(.98); }
-.status-opt .icon svg { width: 20px; height: 20px; }
-.status-opt .so-name { font-size: 13px; font-weight: 700; }
-.status-opt.g .icon { color: #059669; } .status-opt.s .icon { color: #0284c7; }
-.status-opt.g.on { background: #ecfdf5; border-color: #059669; color: #064e3b; box-shadow: 3px 3px 0 #059669; }
-.status-opt.s.on { background: #f0f9ff; border-color: #0284c7; color: #0c4a6e; box-shadow: 3px 3px 0 #0284c7; }
+/* Kartu status ruangan di atas panel: terisi (abu-abu) atau dilaporkan kosong (hijau) */
+.state-card { display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; border-radius: 16px; border: 2px solid; animation: fade-in .2s ease-out; }
+.state-card .icon svg { width: 22px; height: 22px; }
+.state-card b { display: block; font-size: 14px; font-weight: 800; }
+.state-card p { margin-top: 2px; font-size: 12px; line-height: 1.4; }
+.state-card.busy { background: var(--z-50); border-color: var(--z-300); color: var(--z-700); }
+.state-card.busy .icon { color: var(--z-500); }
+.state-card.free { background: #ecfdf5; border-color: #059669; color: #064e3b; box-shadow: 3px 3px 0 #059669; }
+.state-card.free .icon { color: #059669; }
 
 .panel { padding: 16px; border-radius: 16px; border: 2px solid; display: flex; flex-direction: column; gap: 12px; animation: fade-in .2s ease-out; }
-.panel-sky { background: rgb(240 249 255 / 0.8); border-color: #bae6fd; }
+.panel-green { background: rgb(236 253 245 / 0.8); border-color: #a7f3d0; }
+.panel-green .panel-title { color: #064e3b; }
+.panel-green .panel-title .icon { color: #059669; }
+.hint { font-size: 11px; line-height: 1.4; color: var(--z-600); }
 .panel-title { display: flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 12px; font-weight: 800; }
 .panel-title .icon svg { width: 16px; height: 16px; }
 .field label { display: block; font-size: 11px; font-weight: 700; color: var(--z-800); margin-bottom: 4px; }
@@ -299,7 +300,6 @@ a { color: inherit; text-decoration: none; }
 }
 .plain-input { padding: 6px 12px; }
 .input-wrap input::placeholder { color: var(--z-400); }
-.panel-sky input:focus { border-color: var(--sky); box-shadow: 0 0 0 2px #e0f2fe; }
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 /* bagian yang membuka / menutup dengan transisi tinggi */
 .collapse {
@@ -387,7 +387,6 @@ a { color: inherit; text-decoration: none; }
   .brand-title { font-size: 20px; }
   .hall { padding-left: 10px; padding-right: 10px; padding-bottom: 12px; }
   .detail-panel { --pp-y: 18px; --pp-x: 18px; }
-  .status-opt .so-name { font-size: 11px; }
   .dd-main .dd-btn { min-width: 120px; }
 }
 </style>
@@ -426,30 +425,19 @@ a { color: inherit; text-decoration: none; }
         </div>
 
         <div class="modal-body">
-          <div>
-            <label class="mono-label block">Pilih Status Ruangan</label>
-            <div id="m-status-buttons" class="status-grid"></div>
-          </div>
+          <div id="m-state" class="state-card busy"></div>
 
-          <div id="m-sec-dipakai" class="collapse"><div class="collapse-inner"><div class="panel panel-sky">
-            <div class="panel-title" style="color:#0C4A6E"><span class="icon" data-icon="users" style="color:#0284C7"></span><span>Informasi pengguna</span></div>
-            <div class="field"><label>Jurusan</label><div id="dd-major" class="dd-sm"></div></div>
-            <div class="field">
-              <label>Mata Kuliah</label>
-              <div id="course-select" class="collapse tight open"><div class="collapse-inner"><div id="dd-course" class="dd-sm"></div></div></div>
-              <div id="course-text" class="collapse tight"><div class="collapse-inner"><div class="input-wrap"><span class="icon input-icon" data-icon="file-text"></span><input id="f-course-text" type="text" placeholder="Ketik nama mata kuliah" aria-label="Mata kuliah" /></div></div></div>
-            </div>
-            <div class="field"><label>Kelas</label><div id="dd-kelas" class="dd-sm"></div></div>
-            <div class="two-col">
-              <div class="field"><label>Jam Mulai</label><div id="tp-start"></div><input id="f-start" type="hidden" /></div>
-              <div class="field"><label>Estimasi Selesai</label><div id="tp-end"></div><input id="f-end" type="hidden" /></div>
-            </div>
-          </div></div></div>
+          <div class="panel panel-green">
+            <div class="panel-title"><span class="icon" data-icon="check-circle"></span><span id="m-form-title">Laporkan ruangan kosong</span></div>
+            <div class="field"><label>Kosong sampai jam</label><div id="tp-end"></div><input id="f-end" type="hidden" /></div>
+            <p class="hint">Isi jam selesai jadwal ruangan ini. Setelah jam itu lewat, laporan hilang sendiri dan ruangan kembali tampil terisi.</p>
+          </div>
 
           <div class="modal-actions">
             <div class="btn-row">
-              <button type="button" class="btn btn-ghost btn-sm" data-close="room-modal">Batal</button>
-              <button type="button" id="m-save" class="btn btn-yellow"><span class="icon" data-icon="save"></span><span>Simpan Perubahan</span></button>
+              <button type="button" class="btn btn-ghost btn-sm" data-close="room-modal">Tutup</button>
+              <button type="button" id="m-unreport" class="btn btn-white btn-sm" style="display:none"><span class="icon" data-icon="trash-2"></span><span>Batalkan Laporan</span></button>
+              <button type="button" id="m-save" class="btn btn-yellow"><span class="icon" data-icon="check"></span><span id="m-save-label">Laporkan Kosong</span></button>
             </div>
           </div>
         </div>
@@ -468,22 +456,19 @@ a { color: inherit; text-decoration: none; }
   /* =========================================================
    * Konstanta
    * ======================================================= */
-  var STORAGE_ROOMS = 'ruanggrid_html_state_v5';
+  // Yang disimpan hanya laporan ruangan kosong: { idRuangan: batasWaktu (ms epoch) }
+  var STORAGE_REPORTS = 'ceklead_laporan_kosong_v1';
+  // seberapa sering laporan yang sudah lewat jamnya diperiksa
+  var EXPIRE_CHECK_MS = 20 * 1000;
 
+  // Semua ruangan dianggap TERISI (DIPAKAI) sampai ada yang melaporkannya kosong.
+  // Laporan kosong (FREE) berlaku sampai jam selesai yang diisi pelapor, lalu otomatis kembali ke terisi.
   var FREE = 'tidak_dipakai';
   var DIPAKAI = 'sedang_dipakai';
 
   var STATUS = {
-    tidak_dipakai: {
-      label: 'Tersedia',
-      short: 'tersedia',
-      badge: 'g',
-    },
-    sedang_dipakai: {
-      label: 'Terisi',
-      short: 'terisi',
-      badge: 's',
-    },
+    tidak_dipakai: { label: 'Kosong' },
+    sedang_dipakai: { label: 'Terisi' },
   };
 
   /* =========================================================
@@ -500,14 +485,10 @@ a { color: inherit; text-decoration: none; }
    *
    * R(lantai, kode, fungsi, tipe, kapasitas, luas_m2, opsi)
    * opsi: { s: true }  -> fasilitas penunjang
-   *       { st, major, course, kelas } -> status awal contoh (hanya Delta)
    * ======================================================= */
   function R(floor, code, fn, type, cap, area, x) {
     var o = { floor: floor, code: code, functionName: fn, type: type, capacity: cap, area: area };
-    if (x) {
-      if (x.s) o.support = true;
-      if (x.st) { o.initialStatus = x.st; o.major = x.major; o.course = x.course; o.kelas = x.kelas; }
-    }
+    if (x && x.s) o.support = true;
     return o;
   }
   var S = { s: true };
@@ -518,11 +499,11 @@ a { color: inherit; text-decoration: none; }
       name: 'Delta',
       specs: [
         // Lantai 1
-        R(1, 'Delta B.01', 'Theater Room', 'Theater', 98, 183.6, { st: DIPAKAI, major: 'Lainnya', course: 'Pemutaran Film dan Diskusi', kelas: '-' }),
+        R(1, 'Delta B.01', 'Theater Room', 'Theater', 98, 183.6),
         R(1, 'Delta B.11', 'Panel Room', 'Utility', 0, 0, S),
         R(1, 'Delta 00', 'Parkir Kendaraan Motor Delta', 'Parking', 100, 540, S),
         // Lantai 2
-        R(2, 'Delta G.01', 'Auditorium', 'Auditorium', 160, 792, { st: DIPAKAI, major: 'Lainnya', course: 'Seminar Publikasi Ilmiah', kelas: '-' }),
+        R(2, 'Delta G.01', 'Auditorium', 'Auditorium', 160, 792),
         R(2, 'Delta G.01', 'Discussion Room 1', 'Discussion', 5, 24),
         R(2, 'Delta G.01', 'Discussion Room 2', 'Discussion', 5, 24),
         R(2, 'Delta G.01', 'Learning Space 1', 'Study', 5, 20),
@@ -532,7 +513,7 @@ a { color: inherit; text-decoration: none; }
         R(2, 'Delta G.06', 'Warehouse', 'Storage', 0, 36, S),
         // Lantai 3
         R(3, 'Delta 1.01', 'Computer Lab', 'Computer Lab', 40, 96),
-        R(3, 'Delta 1.02', 'Computer Lab', 'Computer Lab', 40, 96, { st: DIPAKAI, major: 'Bisnis Digital', course: 'Computer Web Development', kelas: 'A' }),
+        R(3, 'Delta 1.02', 'Computer Lab', 'Computer Lab', 40, 96),
         R(3, 'Delta 1.03', 'Creation Lab 1 (Creative & Innovation)', 'Lab', 40, 96),
         R(3, 'Delta 1.04', 'Warehouse', 'Storage', 40, 96, S),
         R(3, 'Delta 1.05', 'Creation Lab 2 (Creative & Innovation)', 'Lab', 40, 96),
@@ -672,13 +653,11 @@ a { color: inherit; text-decoration: none; }
           functionName: spec.functionName,
           floor: spec.floor,
           floorLabel: floorLabelOfCode(spec.code) || ('Lantai ' + spec.floor),
-          status: spec.initialStatus || FREE,
+          status: DIPAKAI, // default: terisi, tidak perlu dilaporkan
+          emptyUntil: null, // batas waktu laporan kosong (ms epoch), null bila tidak ada laporan
           capacity: spec.capacity,
           area: spec.area,
           type: spec.type,
-          major: spec.major,
-          course: spec.course,
-          kelas: spec.kelas,
           lastUpdated: now,
         });
       });
@@ -847,29 +826,23 @@ a { color: inherit; text-decoration: none; }
    * ======================================================= */
   /* =========================================================
    * State & penyimpanan
-   * Yang disimpan hanya perubahan status per ruangan (overlay),
+   * Yang disimpan hanya laporan ruangan kosong yang masih berlaku (id -> batas waktu),
    * sehingga data gedung/ruangan selalu mengikuti kode terbaru.
    * ======================================================= */
   function loadRooms() {
     var rooms = generateInitialRooms();
     try {
-      var saved = JSON.parse(localStorage.getItem(STORAGE_ROOMS) || 'null');
+      var saved = JSON.parse(localStorage.getItem(STORAGE_REPORTS) || 'null');
       if (saved && typeof saved === 'object') {
+        var now = Date.now();
         rooms = rooms.map(function (r) {
-          var o = saved[r.id];
-          if (!o || !STATUS[o.status]) return r;
-          return Object.assign({}, r, {
-            status: o.status,
-            major: o.major,
-            course: o.course,
-            kelas: o.kelas,
-            startTime: o.startTime,
-            endTime: o.endTime,
-            lastUpdated: o.lastUpdated || r.lastUpdated,
-          });
+          var until = Number(saved[r.id]);
+          // laporan yang jamnya sudah lewat tidak dipakai lagi (ruangan kembali terisi)
+          if (!until || until <= now) return r;
+          return Object.assign({}, r, { status: FREE, emptyUntil: until });
         });
       }
-    } catch (e) { /* pakai data awal */ }
+    } catch (e) { /* pakai data awal: semua terisi */ }
     return rooms;
   }
 
@@ -878,24 +851,15 @@ a { color: inherit; text-decoration: none; }
     building: 'D',
     activeFloor: 'all',
     modalRoomId: null,
-    modalStatus: FREE,
   };
 
   function persist() {
     try {
       var o = {};
       state.rooms.forEach(function (r) {
-        o[r.id] = {
-          status: r.status,
-          major: r.major,
-          course: r.course,
-          kelas: r.kelas,
-          startTime: r.startTime,
-          endTime: r.endTime,
-          lastUpdated: r.lastUpdated,
-        };
+        if (r.status === FREE && r.emptyUntil) o[r.id] = r.emptyUntil;
       });
-      localStorage.setItem(STORAGE_ROOMS, JSON.stringify(o));
+      localStorage.setItem(STORAGE_REPORTS, JSON.stringify(o));
     } catch (e) { /* abaikan */ }
   }
 
@@ -920,6 +884,34 @@ a { color: inherit; text-decoration: none; }
     });
   }
 
+  // Laporan kosong yang jamnya sudah lewat dikembalikan ke terisi. Mengembalikan daftar id yang berubah.
+  function expireReports() {
+    var now = Date.now();
+    var expired = [];
+    state.rooms = state.rooms.map(function (r) {
+      if (r.status === FREE && (!r.emptyUntil || r.emptyUntil <= now)) {
+        expired.push(r.id);
+        return Object.assign({}, r, { status: DIPAKAI, emptyUntil: null, lastUpdated: new Date().toISOString() });
+      }
+      return r;
+    });
+    if (expired.length) persist();
+    return expired;
+  }
+
+  // "HH:MM" hari ini -> ms epoch; null bila formatnya salah
+  function timeTodayMs(hhmm) {
+    var m = /^(\d\d):(\d\d)$/.exec(hhmm || '');
+    if (!m) return null;
+    var d = new Date();
+    d.setHours(Number(m[1]), Number(m[2]), 0, 0);
+    return d.getTime();
+  }
+  function clockText(ms) {
+    var d = new Date(ms);
+    return pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+
   /* =========================================================
    * Dropdown buatan sendiri (menggantikan <select> dan input jam bawaan browser)
    * ======================================================= */
@@ -927,7 +919,6 @@ a { color: inherit; text-decoration: none; }
   var CHECK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>';
   var openDD = null;
   var buildingDD = null;
-  var tpStart = null;
   var tpEnd = null;
 
   function closeAllDropdowns() {
@@ -1095,95 +1086,6 @@ a { color: inherit; text-decoration: none; }
   }
 
   /* =========================================================
-   * Form pengguna: Jurusan -> Mata Kuliah -> Kelas
-   * Daftar mata kuliah hanyalah titik awal (disusun dari kurikulum FEB Unpad yang tersedia di web dan dari
-   * jadwal UTS); ubah di sini bila perlu. Pilihan "Lainnya" memunculkan kolom ketik sendiri.
-   * ======================================================= */
-  var MAJORS = ['Bisnis Digital', 'Akuntansi', 'Manajemen', 'Ilmu Ekonomi', 'Ekonomi Islam', 'Lainnya'];
-  var KELAS = ['A', 'B', 'C', 'D', '-'];
-  var COURSES = {
-    'Bisnis Digital': [
-      'Introduction to Management and Business', 'Computer Science and Programming Algorithms', 'Introduction to Economics',
-      'Accounting for Decision Making', 'Computer Programming 1', 'Computer Programming 2', 'Computer Web Development',
-      'Database System', 'Statistic Analysis', 'Statistic Analysis 2', 'Design Thinking', 'Accounting Information System',
-      'Entrepreneur and Innovation', 'Business Analytics and Big Data', 'Cyber Security', 'Agile Method',
-      'Decision Making & Problem Solving', 'Consumer Behaviour Analysis', 'Managing Digital Organization',
-      'Web and Mobile Technology', 'UI/UX', 'Digital Marketing', 'Strategic Management', 'Business Intelligence',
-      'Business Valuation', 'Teknologi Finansial', 'Simulasi Bisnis Digital'
-    ],
-    'Akuntansi': [
-      'Pengantar Akuntansi', 'Akuntansi Keuangan I', 'Akuntansi Keuangan II', 'Akuntansi Keuangan Lanjutan', 'Akuntansi Biaya',
-      'Akuntansi Manajemen', 'Sistem Informasi Akuntansi', 'Teknologi Informasi untuk Akuntansi', 'Auditing', 'Perpajakan',
-      'Teori Akuntansi', 'Akuntansi Sektor Publik', 'Akuntansi Pemerintahan', 'Akuntansi Topik Khusus', 'Kapita Selekta Akuntansi',
-      'Hukum Bisnis', 'Manajemen Keuangan', 'Pengantar Manajemen', 'Pengantar Bisnis', 'Pengantar Ilmu Ekonomi Mikro',
-      'Pengantar Ilmu Ekonomi Makro', 'Matematika Ekonomi', 'Statistik I', 'Statistik II', 'Sistem Informasi Manajemen',
-      'Dasar Psikologi Industri', 'Sharia Accounting', 'Enterprise Risk Management', 'Public Sector Budgeting System',
-      'Public Sector Financial Audit'
-    ],
-    'Manajemen': [
-      'Pengantar Manajemen', 'Manajemen Pemasaran', 'Manajemen Keuangan', 'Manajemen Operasi', 'Manajemen Sumber Daya Manusia',
-      'Perilaku Organisasi', 'Manajemen Strategis', 'Kewirausahaan', 'Manajemen Operasi Lanjutan', 'Manajemen Keuangan Lanjutan',
-      'Investasi & Pasar Modal', 'Manajemen Keuangan dan Perbankan', 'Pengantar Akuntansi', 'Hukum Bisnis',
-      'Pengantar Ilmu Ekonomi Mikro', 'Pengantar Ilmu Ekonomi Makro', 'Matematika Ekonomi', 'Statistik I'
-    ],
-    'Ilmu Ekonomi': [
-      'Pengantar Ilmu Ekonomi Mikro', 'Pengantar Ilmu Ekonomi Makro', 'Matematika Ekonomi dan Bisnis', 'Statistik Ekonomi dan Bisnis',
-      'Mikroekonomi I', 'Mikroekonomi II', 'Makroekonomi I', 'Makroekonomi II', 'Pengantar Ekonometrika', 'Time Series Econometrics',
-      'Microeconometrics', 'Analisis Multivariat', 'Ekonomi Digital', 'Introduction to Data Science for Economists',
-      'Ekonomi Sumber Daya Alam dan Lingkungan', 'Ekonomi Internasional', 'Ekonomi Pembangunan', 'Ekonomi Publik',
-      'Perekonomian Indonesia', 'Ekonomi Industri', 'Ekonomi Keuangan', 'Ekonomi Moneter', 'Ekonomi Regional', 'Ekonomi Perkotaan',
-      'Ekonomi SDM dan Ketenagakerjaan', 'Ekonomi Politik dan Kelembagaan', 'Ekonomi Koperasi dan UMKM', 'Ekonomi Pariwisata',
-      'Ekonomi Kewirausahaan', 'Evaluasi Proyek', 'Game Theory', 'Metodologi Penelitian', 'Sejarah Pemikiran Ekonomi',
-      'Bank dan Lembaga Keuangan Lainnya'
-    ],
-    'Ekonomi Islam': [
-      'Introduction to Microeconomics', 'Introduction to Macroeconomics', 'Mathematical of Economics and Business',
-      'Statistic of Economics and Business I', 'Statistic of Economics and Business II', 'Introduction to Accounting', 'Arabic',
-      'Islamic Worldview', 'Ushul Fiqh', 'Fiqh Muamalah', 'Introduction to Islamic Economics', 'Islamic Microeconomics Theory',
-      'Islamic Macroeconomics Theory', 'Management in Islamic Perspective', "Qur'an and Hadith for Economics", 'Islamic Accounting',
-      'History of Islamic Civilization and Economic Thinking', 'Sharia Audit', 'Introduction to Econometric', 'Islamic Financial Management',
-      'Islamic Business Microfinance and Entrepreneurship', 'Islamic Non Bank Financial Institution',
-      'Academic Writing and Business Communication', 'Introduction to Data Science', 'Islamic Banking Management',
-      'Econometrics (Panel/Time Series)', 'Research Methodology', 'Islamic Marketing', 'Ziswaf and Islamic Philanthropy',
-      'Islamic Human Resource Management', 'Islamic Economic Development', 'Monetary Economics in Islamic Perspective',
-      'Multivariate Analysis', 'Sharia Capital Market Analysis', 'Halal Industry', 'Risk Management in Islamic Perspective',
-      'Islamic Accounting Theory', 'Islamic Financial Report Analysis'
-    ]
-  };
-  var ddMajor = null;
-  var ddCourse = null;
-  var ddKelas = null;
-
-  function courseOptions(major, current) {
-    var list = (COURSES[major] || []).slice().sort(function (a, b) { return a.localeCompare(b, 'id'); });
-    if (current && list.indexOf(current) < 0) list.push(current); // data lama yang tidak ada di daftar tetap tampil
-    return list.map(function (c) { return { value: c, label: c }; });
-  }
-
-  // jurusan berubah: daftar mata kuliah mengikuti; "Lainnya" -> kolom ketik sendiri
-  function applyMajor(major, course) {
-    var other = major === 'Lainnya';
-    $('course-select').classList.toggle('open', !other);
-    $('course-text').classList.toggle('open', other);
-    if (other) {
-      $('f-course-text').value = course || '';
-    } else {
-      $('f-course-text').value = '';
-      ddCourse.setOptions(courseOptions(major, course));
-      ddCourse.setValue(course || '', true);
-      ddCourse.setPlaceholder(major ? 'Pilih mata kuliah' : 'Pilih jurusan dulu');
-      ddCourse.setDisabled(!major);
-    }
-  }
-
-  function fillUserForm(room) {
-    var major = room.major || '';
-    ddMajor.setValue(major, true);
-    applyMajor(major, room.course || '');
-    ddKelas.setValue(room.kelas || '-', true);
-  }
-
-  /* =========================================================
    * Toast
    * ======================================================= */
   var toastTimer = null;
@@ -1249,15 +1151,18 @@ a { color: inherit; text-decoration: none; }
     });
   }
 
+  // teks status singkat: "Terisi" atau "Kosong sampai 14:30"
+  function statusText(room) {
+    return room.status === FREE ? 'Kosong sampai ' + clockText(room.emptyUntil) : STATUS[DIPAKAI].label;
+  }
+
   function seatAria(room) {
-    var busy = room.status === DIPAKAI;
-    var statusLabel = busy ? 'Terisi' + (room.course ? ' (' + room.course + ')' : '') : 'Tersedia';
-    return 'Ruang ' + room.code + ' - ' + room.functionName + ', ' + room.floorLabel + ', Status: ' + statusLabel;
+    return 'Ruang ' + room.code + ' - ' + room.functionName + ', ' + room.floorLabel + ', Status: ' + statusText(room);
   }
 
   function tipHtml(room) {
-    var busy = room.status === DIPAKAI;
-    var statusColor = busy ? '#0369a1' : '#047857';
+    var free = room.status === FREE;
+    var statusColor = free ? '#047857' : 'var(--z-600)';
     var area = areaText(room);
     return (
       '<div class="tip">' +
@@ -1265,23 +1170,20 @@ a { color: inherit; text-decoration: none; }
         '<span class="tip-floor">' + esc(room.floorLabel) + '</span></div>' +
         '<p class="tip-func">' + esc(room.functionName) + '</p>' +
         '<p class="tip-line"><span class="lbl">Status:</span> <b style="color:' + statusColor + '">' + STATUS[room.status].label + '</b></p>' +
-        (busy && room.major ? '<p class="tip-line" style="color:#075985"><span class="lbl">Jurusan:</span> ' + esc(room.major) + '</p>' : '') +
-        (busy && room.course ? '<p class="tip-line" style="color:var(--z-700);white-space:normal"><span class="lbl">Mata kuliah:</span> ' + esc(room.course) + '</p>' : '') +
-        (busy && room.kelas && room.kelas !== '-' ? '<p class="tip-line" style="color:var(--z-700)"><span class="lbl">Kelas:</span> ' + esc(room.kelas) + '</p>' : '') +
-        (room.startTime ? '<div class="tip-time">' + icon('clock') + '<span>' + esc(room.startTime) + ' - ' + esc(room.endTime || 'Selesai') + '</span></div>' : '') +
+        (free ? '<div class="tip-time">' + icon('clock') + '<span>Dilaporkan kosong sampai ' + esc(clockText(room.emptyUntil)) + '</span></div>' : '') +
         '<div class="tip-foot"><span>Kap: ' + esc(capText(room)) + (area ? ' · ' + esc(area) : '') + '</span><b>Klik untuk detail</b></div>' +
       '</div>'
     );
   }
 
   function seatHtml(room, idx) {
-    var busy = room.status === DIPAKAI;
+    var free = room.status === FREE;
     return (
       '<div class="seat-wrap" style="--i:' + Math.min(idx || 0, 30) + '">' +
-        '<button type="button" class="seat ' + (busy ? 's-busy' : 's-free') + '"' +
+        '<button type="button" class="seat ' + (free ? 's-free' : 's-busy') + '"' +
           ' data-room="' + esc(room.id) + '" aria-label="' + esc(seatAria(room)) + '">' +
           seatLabelHtml(room) +
-          '<span class="seat-tag">' + (busy ? 'Terisi' : 'Tersedia') + '</span>' +
+          '<span class="seat-tag">' + (free ? 'Kosong' : 'Terisi') + '</span>' +
         '</button>' + tipHtml(room) +
       '</div>'
     );
@@ -1292,11 +1194,11 @@ a { color: inherit; text-decoration: none; }
     var room = getRoom(id);
     var el = $('grid').querySelector('[data-room="' + id + '"]');
     if (!room || !el) return;
-    var busy = room.status === DIPAKAI;
+    var free = room.status === FREE;
     el.classList.remove('filled', 's-free', 's-busy');
-    el.classList.add(busy ? 's-busy' : 's-free');
+    el.classList.add(free ? 's-free' : 's-busy');
     var tg = el.querySelector('.seat-tag');
-    if (tg) tg.textContent = busy ? 'Terisi' : 'Tersedia';
+    if (tg) tg.textContent = free ? 'Kosong' : 'Terisi';
     el.setAttribute('aria-label', seatAria(room));
     var wrap = el.parentNode;
     var old = wrap.querySelector('.tip');
@@ -1478,37 +1380,36 @@ a { color: inherit; text-decoration: none; }
   /* =========================================================
    * Modal detail ruangan
    * ======================================================= */
-  function statusOptHtml(value, cls, ico, name) {
-    return (
-      '<button type="button" class="status-opt ' + cls + '" data-mstatus="' + value + '">' +
-      icon(ico) + '<span class="so-name">' + name + '</span></button>'
-    );
-  }
-
-  function renderModalStatus() {
-    var s = state.modalStatus;
-    var box = $('m-status-buttons');
-    // tombol dibuat sekali lalu hanya diganti kelasnya, supaya pergantian pilihan beranimasi
-    if (!box.children.length) {
-      box.innerHTML =
-        statusOptHtml(FREE, 'g', 'check-circle', 'Tersedia') +
-        statusOptHtml(DIPAKAI, 's', 'users', 'Terisi');
-    }
-    [].forEach.call(box.children, function (b) { b.classList.toggle('on', b.getAttribute('data-mstatus') === s); });
-    $('m-sec-dipakai').classList.toggle('open', s === DIPAKAI);
+  // Isi panel mengikuti status ruangan: belum ada laporan (terisi) -> form lapor; sudah dilaporkan kosong -> ubah jam / batalkan
+  function renderModalState() {
+    var room = getRoom(state.modalRoomId);
+    if (!room) return;
+    var free = room.status === FREE;
+    var card = $('m-state');
+    card.className = 'state-card ' + (free ? 'free' : 'busy');
+    card.innerHTML =
+      icon(free ? 'check-circle' : 'users') +
+      '<div><b>' + (free ? 'Dilaporkan kosong sampai ' + esc(clockText(room.emptyUntil)) : 'Dianggap terisi') + '</b>' +
+      '<p>' + (free
+        ? 'Setelah jam itu lewat, ruangan otomatis kembali tampil terisi.'
+        : 'Belum ada laporan kosong. Kalau kamu melihat ruangan ini kosong, laporkan di bawah.') + '</p></div>';
+    $('m-form-title').textContent = free ? 'Ubah jam selesai' : 'Laporkan ruangan kosong';
+    $('m-save-label').textContent = free ? 'Perbarui Jam' : 'Laporkan Kosong';
+    $('m-unreport').style.display = free ? '' : 'none';
     markSelectedSeat();
   }
 
-  // kotak yang dipilih di denah: latar terisi, warna teks menyesuaikan, ikut status yang sedang dipilih di panel
+  // kotak yang dipilih di denah: latar terisi, warna teks menyesuaikan, mengikuti status ruangan
   function markSelectedSeat() {
-    if (!state.modalRoomId) return;
-    var el = $('grid').querySelector('[data-room="' + state.modalRoomId + '"]');
+    var room = getRoom(state.modalRoomId);
+    var el = room && $('grid').querySelector('[data-room="' + room.id + '"]');
     if (!el) return;
-    var busy = state.modalStatus === DIPAKAI;
+    var free = room.status === FREE;
     el.classList.remove('s-free', 's-busy');
-    el.classList.add('filled', busy ? 's-busy' : 's-free');
+    el.classList.add('filled', free ? 's-free' : 's-busy');
     var tg = el.querySelector('.seat-tag');
-    if (tg) tg.textContent = busy ? 'Terisi' : 'Tersedia';
+    if (tg) tg.textContent = free ? 'Kosong' : 'Terisi';
+    el.setAttribute('aria-label', seatAria(room));
   }
 
   // Panel menutupi separuh kanan layar. Bila kotak yang diklik ikut tertutup, seluruh denah digeser ke kiri
@@ -1538,7 +1439,6 @@ a { color: inherit; text-decoration: none; }
     var panel = $('room-modal');
     var prev = state.modalRoomId;
     state.modalRoomId = roomId;
-    state.modalStatus = room.status;
     if (prev && prev !== roomId) refreshSeat(prev); // kotak sebelumnya kembali normal
 
     var area = areaText(room);
@@ -1547,12 +1447,11 @@ a { color: inherit; text-decoration: none; }
     $('m-floor').textContent = room.floorLabel;
     $('m-meta').textContent = 'Kapasitas ' + capText(room) + ' • ' + room.type + (area ? ' • ' + area : '');
 
-    fillUserForm(room);
-    tpStart.set(room.startTime || '');
-    tpEnd.set(room.endTime || '');
+    // sudah dilaporkan kosong: jam selesai terisi jam laporan; belum: kosong, pelapor wajib mengisi
+    tpEnd.set(room.status === FREE ? clockText(room.emptyUntil) : '');
     closeAllDropdowns();
 
-    renderModalStatus();
+    renderModalState();
     panel.classList.remove('swap');
     if (prev) { void panel.offsetWidth; panel.classList.add('swap'); } // pindah ruangan: isi panel berganti dengan transisi
     panel.classList.add('open');
@@ -1572,30 +1471,49 @@ a { color: inherit; text-decoration: none; }
     updateGridShift();
   }
 
-  function saveRoomModal() {
+  // Laporkan ruangan kosong sampai jam yang diisi (atau ubah jam bila sudah dilaporkan)
+  function reportEmpty() {
     var room = getRoom(state.modalRoomId);
     if (!room) return;
-    var status = state.modalStatus;
-    var busy = status === DIPAKAI;
-    var major = busy ? (ddMajor.value || undefined) : undefined;
-    var course;
-    if (busy) course = (major === 'Lainnya' ? $('f-course-text').value.trim() : ddCourse.value) || undefined;
-
-    var patch = {
-      status: status,
-      major: major,
-      course: course,
-      kelas: busy ? (ddKelas.value || '-') : undefined,
-      startTime: busy ? ($('f-start').value.trim() || undefined) : undefined,
-      endTime: busy ? ($('f-end').value.trim() || undefined) : undefined,
-      lastUpdated: new Date().toISOString(),
-    };
-
-    updateRoom(room.id, patch);
-    sound.play('status_change');
-    showToast('Data ' + roomTitle(room) + ' berhasil diperbarui', 'success');
+    var hhmm = $('f-end').value.trim();
+    if (!hhmm) {
+      showToast('Isi dulu ruangan ini kosong sampai jam berapa', 'warn');
+      return;
+    }
+    var until = timeTodayMs(hhmm);
+    if (!until || until <= Date.now()) {
+      showToast('Jam selesai harus lebih dari jam sekarang (' + clockText(Date.now()) + ')', 'warn');
+      return;
+    }
+    var wasFree = room.status === FREE;
+    updateRoom(room.id, { status: FREE, emptyUntil: until, lastUpdated: new Date().toISOString() });
     persist();
+    sound.play('status_change');
+    showToast(roomTitle(room) + (wasFree ? ' diperbarui: kosong sampai ' : ' dilaporkan kosong sampai ') + clockText(until), 'success');
     closeModal('room-modal');
+  }
+
+  // Batalkan laporan kosong: ruangan kembali dianggap terisi
+  function cancelReport() {
+    var room = getRoom(state.modalRoomId);
+    if (!room) return;
+    updateRoom(room.id, { status: DIPAKAI, emptyUntil: null, lastUpdated: new Date().toISOString() });
+    persist();
+    sound.play('status_change');
+    showToast('Laporan kosong ' + roomTitle(room) + ' dibatalkan', 'info');
+    closeModal('room-modal');
+  }
+
+  // Dipanggil berkala: laporan yang jamnya sudah lewat kembali tampil terisi, tanpa perlu memuat ulang halaman
+  function checkExpired() {
+    var ids = expireReports();
+    ids.forEach(function (id) {
+      refreshSeat(id);
+      if (id === state.modalRoomId) {
+        tpEnd.set('');
+        renderModalState();
+      }
+    });
   }
 
   /* =========================================================
@@ -1657,19 +1575,7 @@ a { color: inherit; text-decoration: none; }
       value: state.building,
       onChange: function (v) { setBuilding(v); },
     });
-    tpStart = createTimePicker($('tp-start'), $('f-start'), 'Jam mulai');
-    tpEnd = createTimePicker($('tp-end'), $('f-end'), 'Estimasi selesai');
-    ddMajor = createDropdown($('dd-major'), {
-      label: 'Jurusan', placeholder: 'Pilih jurusan', value: '',
-      options: MAJORS.map(function (m) { return { value: m, label: m }; }),
-      onChange: function (v) { applyMajor(v, ''); },
-    });
-    ddCourse = createDropdown($('dd-course'), { label: 'Mata kuliah', placeholder: 'Pilih jurusan dulu', value: '', options: [] });
-    ddCourse.setDisabled(true);
-    ddKelas = createDropdown($('dd-kelas'), {
-      label: 'Kelas', value: '-',
-      options: KELAS.map(function (k) { return { value: k, label: k }; }),
-    });
+    tpEnd = createTimePicker($('tp-end'), $('f-end'), 'Kosong sampai jam');
     document.addEventListener('mousedown', function (e) {
       if (openDD && !openDD.root.contains(e.target)) openDD.close();
     });
@@ -1686,13 +1592,8 @@ a { color: inherit; text-decoration: none; }
     });
 
     // Modal detail
-    $('m-status-buttons').addEventListener('click', function (e) {
-      var b = e.target.closest('[data-mstatus]');
-      if (!b) return;
-      state.modalStatus = b.getAttribute('data-mstatus');
-      renderModalStatus();
-    });
-    $('m-save').addEventListener('click', saveRoomModal);
+    $('m-save').addEventListener('click', reportEmpty);
+    $('m-unreport').addEventListener('click', cancelReport);
 
     document.addEventListener('click', function (e) {
       var closer = e.target.closest('[data-close]');
@@ -1717,6 +1618,12 @@ a { color: inherit; text-decoration: none; }
   hydrateStaticIcons();
   bindEvents();
   renderAll(true);
+
+  // laporan kosong yang jamnya lewat otomatis kembali terisi (juga saat tab kembali dibuka)
+  setInterval(checkExpired, EXPIRE_CHECK_MS);
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) checkExpired();
+  });
 
   var fitQueued = false;
   function queueFit() {
